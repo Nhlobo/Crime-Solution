@@ -809,6 +809,124 @@
     </div>
   </div>
 </section>
+        <section id="ngo-register">
+  <div class="register">
+    <div class="register-form">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+        </svg>
+        <h3>NGO Registration</h3>
+        <p>Register your Non-Governmental Organisation to collaborate in community safety initiatives</p>
+      </div>
+
+      <form id="ngoForm">
+        <div class="form-group">
+          <label for="ngoName">Company Name</label>
+          <input type="text" id="ngoName" placeholder="Enter Company Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regNumber">Registration Number</label>
+          <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ngoEmail">Email</label>
+          <input type="email" id="ngoEmail" placeholder="example@ngo.org" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ngoTel">Telephone Number</label>
+          <input type="tel" id="ngoTel" placeholder="+27 000 000 000" required>
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <button type="button" class="btn btn-secondary" onclick="getNGOLocation()">📍 Use Current Location</button>
+          <input type="text" id="ngoHouse" placeholder="House Number" required>
+          <input type="text" id="ngoStreet" placeholder="Street Name" required>
+          <input type="text" id="ngoCity" placeholder="City / Town" required>
+          <input type="text" id="ngoPostal" placeholder="Postal Code" required>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="openPaymentPage()">💳 Pay Subscription</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Fake PayFast Payment Page -->
+<section id="payment-page" style="display:none;">
+  <div class="register">
+    <div class="register-form">
+      <h3 style="text-align:center;">PayFast Secure Payment</h3>
+      <p style="text-align:center;">Enter your card details below to complete your NGO subscription.</p>
+      <form id="fakePaymentForm">
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+        </div>
+
+        <div class="form-row" style="display:flex; gap:1rem;">
+          <div class="form-group" style="flex:1;">
+            <label>Expiry Date</label>
+            <input type="text" placeholder="MM/YY" maxlength="5" required>
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>CVV</label>
+            <input type="text" placeholder="123" maxlength="3" required>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="processPayment()">Proceed Payment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+function getNGOLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(async position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+      const data = await res.json();
+
+      document.getElementById('ngoStreet').value = data.address.road || '';
+      document.getElementById('ngoCity').value = data.address.city || data.address.town || data.address.village || '';
+      document.getElementById('ngoPostal').value = data.address.postcode || '';
+      document.getElementById('ngoHouse').value = data.address.house_number || '';
+    });
+  } else {
+    alert("Geolocation not supported by this browser.");
+  }
+}
+
+function openPaymentPage() {
+  document.getElementById('ngo-register').style.display = 'none';
+  document.getElementById('payment-page').style.display = 'block';
+}
+
+function processPayment() {
+  const btn = event.target;
+  btn.textContent = "Processing Payment...";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    alert("✅ Payment successful! Redirecting to NGO Dashboard...");
+    window.location.href = "ngo.html";
+  }, 3000);
+}
+</script>
+
         <!-- Dashboard Section -->
         <section id="dashboard">
             <div class="dashboard">
