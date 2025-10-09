@@ -848,7 +848,7 @@ footer {
     </div>
 </section>
 
-<!--
+    <!--
   Citizen Registration Section
   Form for citizen user registration.
 -->
@@ -902,7 +902,7 @@ footer {
                     <button type="button" class="btn btn-secondary" onclick="startCamera()">Open Camera</button>
                     <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">Capture</button>
                 </div>
-                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='citizen.html'">Sign In</button>
+                <button type="button" class="btn btn-primary" style="width:100%;" id="citizenSubmitBtn" onclick="verifyCitizen()">Sign In</button>
             </form>
         </div>
     </div>
@@ -947,7 +947,7 @@ footer {
                     <input type="text" id="ngoCity" placeholder="City / Town" required>
                     <input type="text" id="ngoPostal" placeholder="Postal Code" required>
                 </div>
-                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='ngo.html'">Pay Subscription</button>
+                <button type="button" class="btn btn-primary" style="width:100%;" id="ngoSubmitBtn" onclick="verifyNGO()">Pay Subscription</button>
             </form>
         </div>
     </div>
@@ -984,7 +984,7 @@ footer {
                     <label for="policeEmail">Email</label>
                     <input type="email" id="policeEmail" placeholder="example@police.gov" required>
                 </div>
-                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='police.html'">Register</button>
+                <button type="button" class="btn btn-primary" style="width:100%;" id="policeSubmitBtn" onclick="verifyPolice()">Register</button>
             </form>
         </div>
     </div>
@@ -1021,13 +1021,12 @@ footer {
                     <label for="watchPhone">Phone Number</label>
                     <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
                 </div>
-                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='watch.html'">Register</button>
+                <button type="button" class="btn btn-primary" style="width:100%;" id="watchSubmitBtn" onclick="verifyWatch()">Register</button>
             </form>
         </div>
     </div>
 </section>
 
-    
     <!--
       Payment Page Section
       Form for NGO subscription payment.
@@ -1251,19 +1250,44 @@ footer {
     // Initialize app
     showSection('home');
 
-    function redirectToRolePage() {
-    const role = document.getElementById('role').value;
-    if (role === 'citizen') {
+    // Citizen verification with loading state
+function verifyCitizen() {
+    const btn = document.getElementById('citizenSubmitBtn');
+    btn.innerHTML = '<span class="loading-text">Verifying ID and Selfie <span class="loading-spinner"></span></span>';
+    btn.disabled = true;
+    setTimeout(() => {
         window.location.href = 'citizen.html';
-    } else if (role === 'police') {
-        window.location.href = 'police.html';
-    } else if (role === 'ngo') {
+    }, 2500);
+}
+
+// NGO verification with loading state
+function verifyNGO() {
+    const btn = document.getElementById('ngoSubmitBtn');
+    btn.innerHTML = '<span class="loading-text">Processing <span class="loading-spinner"></span></span>';
+    btn.disabled = true;
+    setTimeout(() => {
         window.location.href = 'ngo.html';
-    } else if (role === 'watch') {
+    }, 2500);
+}
+
+// Police verification with loading state
+function verifyPolice() {
+    const btn = document.getElementById('policeSubmitBtn');
+    btn.innerHTML = '<span class="loading-text">Registering <span class="loading-spinner"></span></span>';
+    btn.disabled = true;
+    setTimeout(() => {
+        window.location.href = 'police.html';
+    }, 2500);
+}
+
+// Watch verification with loading state
+function verifyWatch() {
+    const btn = document.getElementById('watchSubmitBtn');
+    btn.innerHTML = '<span class="loading-text">Registering <span class="loading-spinner"></span></span>';
+    btn.disabled = true;
+    setTimeout(() => {
         window.location.href = 'watch.html';
-    } else {
-        alert('Please select a role.');
-    }
+    }, 2500);
 }
 
 </script>
