@@ -800,234 +800,234 @@ footer {
             </div>
         </div>
     </section>
-
     <!--
-      Register Section
-      Form for new user registration.
-    -->
-    <section id="register">
-        <div class="register">
-            <div class="register-form">
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    </svg>
-                    <h3>Create an Account</h3>
-                    <p>Join Crime Solution as a stakeholder</p>
-                </div>
-                <form>
-                    <div class="form-group">
-                        <label for="fullname">Full Name</label>
-                        <input type="text" id="fullname" placeholder="Full Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="regemail">Email</label>
-                        <input type="email" id="regemail" placeholder="your@email.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="regpassword">Password</label>
-                        <input type="password" id="regpassword" placeholder="Password" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Phone (Optional)</label>
-                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
-                    </div>
-                    <div class="form-group">
-                        <label for="role">Role</label>
-                        <select id="role" required>
-                            <option value="" disabled selected>Select your role</option>
-                            <option value="citizen">Citizen</option>
-                            <option value="police">Police</option>
-                            <option value="ngo">NGO</option>
-                            <option value="watch">Community Watch</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
-                </form>
-                <p style="text-align: center; margin-top: 1rem;">Already have an account? <a onclick="showSection('login')" style="color: hsl(var(--primary)); cursor: pointer;">Sign in</a></p>
+  Register Section
+  Form for new user registration.
+-->
+<section id="register">
+    <div class="register">
+        <div class="register-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                </svg>
+                <h3>Create an Account</h3>
+                <p>Join Crime Solution as a stakeholder</p>
             </div>
-        </div>
-    </section>
-
-    <!--
-      Citizen Registration Section
-      Form for citizen user registration.
-    -->
-    <section id="citizen-register">
-        <div class="register">
-            <div class="register-form">
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    </svg>
-                    <h3>Citizen Registration</h3>
-                    <p>Register as a Citizen to access community reporting and updates</p>
+            <form>
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Full Name" required>
                 </div>
-                <form id="citizenForm">
-                    <div class="form-group">
-                        <label for="fullname">Full Name</label>
-                        <input type="text" id="fullname" placeholder="Enter Full Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="surname">Surname</label>
-                        <input type="text" id="surname" placeholder="Enter Surname" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="idnumber">ID Number</label>
-                        <input type="text" id="idnumber" placeholder="Enter ID Number" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cellnumber">Cell Number</label>
-                        <input type="tel" id="cellnumber" placeholder="+27 000 000 000" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="your@email.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Address</label>
-                        <button type="button" class="btn btn-secondary" onclick="getLocation()">Use Current Location</button>
-                        <input type="text" id="houseno" placeholder="House Number" required>
-                        <input type="text" id="street" placeholder="Street Name" required>
-                        <input type="text" id="city" placeholder="City / Town" required>
-                        <input type="text" id="postal" placeholder="Postal Code" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="uploadID">Upload ID Document</label>
-                        <input type="file" id="uploadID" accept=".jpg,.jpeg,.png,.pdf" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Take Selfie</label>
-                        <video id="camera" width="100%" autoplay style="border-radius: 10px; display:none;"></video>
-                        <canvas id="snapshot" style="display:none;"></canvas>
-                        <button type="button" class="btn btn-secondary" onclick="startCamera()">Open Camera</button>
-                        <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">Capture</button>
-                    </div>
-                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="verifyAndLogin()">Sign In</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!--
-      NGO Registration Section
-      Form for NGO user registration.
-    -->
-    <section id="ngo-register">
-        <div class="register">
-            <div class="register-form">
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    </svg>
-                    <h3>NGO Registration</h3>
-                    <p>Register your Non-Governmental Organisation to collaborate in community safety initiatives</p>
+                <div class="form-group">
+                    <label for="regemail">Email</label>
+                    <input type="email" id="regemail" placeholder="your@email.com" required>
                 </div>
-                <form id="ngoForm">
-                    <div class="form-group">
-                        <label for="ngoName">Company Name</label>
-                        <input type="text" id="ngoName" placeholder="Enter Company Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="regNumber">Registration Number</label>
-                        <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="ngoEmail">Email</label>
-                        <input type="email" id="ngoEmail" placeholder="example@ngo.org" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="ngoTel">Telephone Number</label>
-                        <input type="tel" id="ngoTel" placeholder="+27 000 000 000" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Address</label>
-                        <button type="button" class="btn btn-secondary" onclick="getNGOLocation()">Use Current Location</button>
-                        <input type="text" id="ngoHouse" placeholder="House Number" required>
-                        <input type="text" id="ngoStreet" placeholder="Street Name" required>
-                        <input type="text" id="ngoCity" placeholder="City / Town" required>
-                        <input type="text" id="ngoPostal" placeholder="Postal Code" required>
-                    </div>
-                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="openPaymentPage()">Pay Subscription</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!--
-      Police Registration Section
-      Form for police user registration.
-    -->
-    <section id="police-register">
-        <div class="register">
-            <div class="register-form">
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    </svg>
-                    <h3>Police Registration</h3>
-                    <p>Register as a Police Officer to manage and respond to community reports</p>
+                <div class="form-group">
+                    <label for="regpassword">Password</label>
+                    <input type="password" id="regpassword" placeholder="Password" required>
                 </div>
-                <form id="policeForm">
-                    <div class="form-group">
-                        <label for="officerName">Full Name</label>
-                        <input type="text" id="officerName" placeholder="Full Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="badgeNumber">Badge / Force Number</label>
-                        <input type="text" id="badgeNumber" placeholder="Enter your badge number" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="station">Police Station</label>
-                        <input type="text" id="station" placeholder="Enter your station name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="policeEmail">Email</label>
-                        <input type="email" id="policeEmail" placeholder="example@police.gov" required>
-                    </div>
-                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Police account registered successfully!')">Register</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!--
-      Community Watch Registration Section
-      Form for community watch user registration.
-    -->
-    <section id="watch-register">
-        <div class="register">
-            <div class="register-form">
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    </svg>
-                    <h3>Community Watch Registration</h3>
-                    <p>Join your local neighborhood watch to share and receive safety updates</p>
+                <div class="form-group">
+                    <label for="phone">Phone (Optional)</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
                 </div>
-                <form id="watchForm">
-                    <div class="form-group">
-                        <label for="watchName">Full Name</label>
-                        <input type="text" id="watchName" placeholder="Enter Full Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="area">Area / Community</label>
-                        <input type="text" id="area" placeholder="Enter your area name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="watchEmail">Email</label>
-                        <input type="email" id="watchEmail" placeholder="your@email.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="watchPhone">Phone Number</label>
-                        <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
-                    </div>
-                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Community Watch registered successfully!')">Register</button>
-                </form>
-            </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="citizen">Citizen</option>
+                        <option value="police">Police</option>
+                        <option value="ngo">NGO</option>
+                        <option value="watch">Community Watch</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="redirectToRolePage()">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">Already have an account? <a onclick="showSection('login')" style="color: hsl(var(--primary)); cursor: pointer;">Sign in</a></p>
         </div>
-    </section>
+    </div>
+</section>
 
+<!--
+  Citizen Registration Section
+  Form for citizen user registration.
+-->
+<section id="citizen-register">
+    <div class="register">
+        <div class="register-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                </svg>
+                <h3>Citizen Registration</h3>
+                <p>Register as a Citizen to access community reporting and updates</p>
+            </div>
+            <form id="citizenForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="surname">Surname</label>
+                    <input type="text" id="surname" placeholder="Enter Surname" required>
+                </div>
+                <div class="form-group">
+                    <label for="idnumber">ID Number</label>
+                    <input type="text" id="idnumber" placeholder="Enter ID Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="cellnumber">Cell Number</label>
+                    <input type="tel" id="cellnumber" placeholder="+27 000 000 000" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <button type="button" class="btn btn-secondary" onclick="getLocation()">Use Current Location</button>
+                    <input type="text" id="houseno" placeholder="House Number" required>
+                    <input type="text" id="street" placeholder="Street Name" required>
+                    <input type="text" id="city" placeholder="City / Town" required>
+                    <input type="text" id="postal" placeholder="Postal Code" required>
+                </div>
+                <div class="form-group">
+                    <label for="uploadID">Upload ID Document</label>
+                    <input type="file" id="uploadID" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <div class="form-group">
+                    <label>Take Selfie</label>
+                    <video id="camera" width="100%" autoplay style="border-radius: 10px; display:none;"></video>
+                    <canvas id="snapshot" style="display:none;"></canvas>
+                    <button type="button" class="btn btn-secondary" onclick="startCamera()">Open Camera</button>
+                    <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">Capture</button>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='citizen.html'">Sign In</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!--
+  NGO Registration Section
+  Form for NGO user registration.
+-->
+<section id="ngo-register">
+    <div class="register">
+        <div class="register-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                </svg>
+                <h3>NGO Registration</h3>
+                <p>Register your Non-Governmental Organisation to collaborate in community safety initiatives</p>
+            </div>
+            <form id="ngoForm">
+                <div class="form-group">
+                    <label for="ngoName">Company Name</label>
+                    <input type="text" id="ngoName" placeholder="Enter Company Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regNumber">Registration Number</label>
+                    <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="ngoEmail">Email</label>
+                    <input type="email" id="ngoEmail" placeholder="example@ngo.org" required>
+                </div>
+                <div class="form-group">
+                    <label for="ngoTel">Telephone Number</label>
+                    <input type="tel" id="ngoTel" placeholder="+27 000 000 000" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <button type="button" class="btn btn-secondary" onclick="getNGOLocation()">Use Current Location</button>
+                    <input type="text" id="ngoHouse" placeholder="House Number" required>
+                    <input type="text" id="ngoStreet" placeholder="Street Name" required>
+                    <input type="text" id="ngoCity" placeholder="City / Town" required>
+                    <input type="text" id="ngoPostal" placeholder="Postal Code" required>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='ngo.html'">Pay Subscription</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!--
+  Police Registration Section
+  Form for police user registration.
+-->
+<section id="police-register">
+    <div class="register">
+        <div class="register-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                </svg>
+                <h3>Police Registration</h3>
+                <p>Register as a Police Officer to manage and respond to community reports</p>
+            </div>
+            <form id="policeForm">
+                <div class="form-group">
+                    <label for="officerName">Full Name</label>
+                    <input type="text" id="officerName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="badgeNumber">Badge / Force Number</label>
+                    <input type="text" id="badgeNumber" placeholder="Enter your badge number" required>
+                </div>
+                <div class="form-group">
+                    <label for="station">Police Station</label>
+                    <input type="text" id="station" placeholder="Enter your station name" required>
+                </div>
+                <div class="form-group">
+                    <label for="policeEmail">Email</label>
+                    <input type="email" id="policeEmail" placeholder="example@police.gov" required>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='police.html'">Register</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!--
+  Community Watch Registration Section
+  Form for community watch user registration.
+-->
+<section id="watch-register">
+    <div class="register">
+        <div class="register-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                </svg>
+                <h3>Community Watch Registration</h3>
+                <p>Join your local neighborhood watch to share and receive safety updates</p>
+            </div>
+            <form id="watchForm">
+                <div class="form-group">
+                    <label for="watchName">Full Name</label>
+                    <input type="text" id="watchName" placeholder="Enter Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="area">Area / Community</label>
+                    <input type="text" id="area" placeholder="Enter your area name" required>
+                </div>
+                <div class="form-group">
+                    <label for="watchEmail">Email</label>
+                    <input type="email" id="watchEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="watchPhone">Phone Number</label>
+                    <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.location.href='watch.html'">Register</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+    
     <!--
       Payment Page Section
       Form for NGO subscription payment.
@@ -1250,4 +1250,20 @@ footer {
 
     // Initialize app
     showSection('home');
+
+    function redirectToRolePage() {
+    const role = document.getElementById('role').value;
+    if (role === 'citizen') {
+        window.location.href = 'citizen.html';
+    } else if (role === 'police') {
+        window.location.href = 'police.html';
+    } else if (role === 'ngo') {
+        window.location.href = 'ngo.html';
+    } else if (role === 'watch') {
+        window.location.href = 'watch.html';
+    } else {
+        alert('Please select a role.');
+    }
+}
+
 </script>
