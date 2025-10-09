@@ -710,6 +710,24 @@
     </div>
   </div>
 </section>
+        <script>
+  function handleLogin(event) {
+    event.preventDefault(); // Prevent the default form submission
+
+    // Get the form values
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Simple check to ensure fields are not empty
+    if (email && password) {
+      // Redirect to citizen.html
+      window.location.href = 'citizen.html';
+    } else {
+      alert('Please fill in all fields.');
+    }
+  }
+</script>
+
         <!-- Register Section -->
         <section id="register">
             <div class="register">
@@ -1009,7 +1027,7 @@ function processPayment() {
   btn.disabled = true;
 
   setTimeout(() => {
-    alert("✅ Payment successful! Redirecting to NGO Dashboard...");
+    alert(" Payment successful! Redirecting to NGO Dashboard...");
     window.location.href = "ngo.html";
   }, 3000);
 }
