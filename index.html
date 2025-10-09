@@ -571,30 +571,33 @@
                 </div>
             </div>
             <div class="stakeholder-section">
-                <h2>Join as a Stakeholder</h2>
-                <div class="stakeholder-cards">
-                    <a href="#" onclick="showSection('register')" class="stakeholder-card">
-                        <h3>Citizen</h3>
-                        <p>Report incidents and track your submissions</p>
-                        <span class="arrow">→</span>
-                    </a>
-                    <a href="#" onclick="showSection('register')" class="stakeholder-card">
-                        <h3>Police</h3>
-                        <p>Manage and respond to incidents</p>
-                        <span class="arrow">→</span>
-                    </a>
-                    <a href="#" onclick="showSection('register')" class="stakeholder-card">
-                        <h3>NGO</h3>
-                        <p>Provide support and resources to victims</p>
-                        <span class="arrow">→</span>
-                    </a>
-                    <a href="#" onclick="showSection('register')" class="stakeholder-card">
-                        <h3>Watch</h3>
-                        <p>Monitor and share community safety updates</p>
-                        <span class="arrow">→</span>
-                    </a>
-                </div>
-            </div>
+  <h2>Join as a Stakeholder</h2>
+  <div class="stakeholder-cards">
+    <a href="#" onclick="showSection('citizen-register')" class="stakeholder-card">
+      <h3>Citizen</h3>
+      <p>Report incidents and track your submissions</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="#" onclick="showSection('police-register')" class="stakeholder-card">
+      <h3>Police</h3>
+      <p>Manage and respond to incidents</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="#" onclick="showSection('ngo-register')" class="stakeholder-card">
+      <h3>NGO</h3>
+      <p>Provide support and resources to victims</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="#" onclick="showSection('watch-register')" class="stakeholder-card">
+      <h3>Watch</h3>
+      <p>Monitor and share community safety updates</p>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</div>
         </section>
         <!-- About Section -->
         <section id="about">
@@ -855,6 +858,84 @@
     </div>
   </div>
 </section>
+        <!-- Police Registration -->
+<section id="police-register">
+  <div class="register">
+    <div class="register-form">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+        </svg>
+        <h3>Police Registration</h3>
+        <p>Register as a Police Officer to manage and respond to community reports</p>
+      </div>
+
+      <form id="policeForm">
+        <div class="form-group">
+          <label for="officerName">Full Name</label>
+          <input type="text" id="officerName" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="badgeNumber">Badge / Force Number</label>
+          <input type="text" id="badgeNumber" placeholder="Enter your badge number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="station">Police Station</label>
+          <input type="text" id="station" placeholder="Enter your station name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="policeEmail">Email</label>
+          <input type="email" id="policeEmail" placeholder="example@police.gov" required>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Police account registered successfully!')">Register</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Community Watch Registration -->
+<section id="watch-register">
+  <div class="register">
+    <div class="register-form">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+        </svg>
+        <h3>Community Watch Registration</h3>
+        <p>Join your local neighborhood watch to share and receive safety updates</p>
+      </div>
+
+      <form id="watchForm">
+        <div class="form-group">
+          <label for="watchName">Full Name</label>
+          <input type="text" id="watchName" placeholder="Enter Full Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="area">Area / Community</label>
+          <input type="text" id="area" placeholder="Enter your area name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="watchEmail">Email</label>
+          <input type="email" id="watchEmail" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="watchPhone">Phone Number</label>
+          <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Community Watch registered successfully!')">Register</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 
 <!-- Fake PayFast Payment Page -->
 <section id="payment-page" style="display:none;">
