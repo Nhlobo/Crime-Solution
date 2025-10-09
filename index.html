@@ -582,7 +582,11 @@ footer {
     }
 }
     </style>
-    <header>
+    <!--
+  Main Application Header
+  Contains the logo and navigation for the Crime Solution platform.
+-->
+<header>
     <nav class="container">
         <div class="logo" onclick="showSection('home')">
             <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -592,565 +596,528 @@ footer {
         </div>
     </nav>
 </header>
-    <main class="container">
-        <!-- Home Section -->
-        <section id="home" class="active">
-            <div class="hero">
-                <p class="tag">Empowering Communities, Supporting Justice</p>
-                <h1>Your Voice for <span class="gradient-text">Safer Communities</span></h1>
-                <p class="description">
-                    Crime Solution connects citizens, law enforcement, NGOs, and community watch groups to create a transparent, efficient system for reporting and responding to incidents.
+
+<!--
+  Main Application Container
+  Holds all sections and content for the Crime Solution platform.
+-->
+<main class="container">
+    <!--
+      Home Section
+      Landing page with hero content, feature cards, and stakeholder registration options.
+    -->
+    <section id="home" class="active">
+        <div class="hero">
+            <p class="tag">Empowering Communities, Supporting Justice</p>
+            <h1>Your Voice for <span class="gradient-text">Safer Communities</span></h1>
+            <p class="description">
+                Crime Solution connects citizens, law enforcement, NGOs, and community watch groups to create a transparent, efficient system for reporting and responding to incidents.
+            </p>
+            <div class="cta-buttons">
+                <a onclick="showSection('report')" class="btn btn-primary">Report an incident</a>
+                <a onclick="showSection('login')" class="btn btn-secondary">Sign In</a>
+            </div>
+        </div>
+        <div class="how-powerback-works">
+            <h2>How Crime Solution Works</h2>
+            <div class="work-cards">
+                <div class="card">
+                    <div class="card-image card-report">
+                        <img src="report-incidents.jpg" alt="Report Incidents" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h4>Report Incidents</h4>
+                        <p>Quickly report crimes and emergencies with photos, videos, and location data.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image card-police">
+                        <img src="police-response.jpg" alt="Police Response" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h4>Police Response</h4>
+                        <p>Law enforcement can view, assign, and track incidents in real-time.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image card-community">
+                        <img src="community-support.jpg" alt="Community Support" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h4>Community Support</h4>
+                        <p>NGOs provide victim support and resources with privacy protection.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image card-neighborhood">
+                        <img src="neighborhood-watch.jpg" alt="Neighborhood Watch" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h4>Neighborhood Watch</h4>
+                        <p>Stay informed about local incidents and build safer communities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="stakeholder-section">
+            <h2>Join as a Stakeholder</h2>
+            <div class="stakeholder-cards">
+                <a href="#" onclick="showSection('citizen-register')" class="stakeholder-card">
+                    <h3>Citizen</h3>
+                    <p>Report incidents and track your submissions</p>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" onclick="showSection('police-register')" class="stakeholder-card">
+                    <h3>Police</h3>
+                    <p>Manage and respond to incidents</p>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" onclick="showSection('ngo-register')" class="stakeholder-card">
+                    <h3>NGO</h3>
+                    <p>Provide support and resources to victims</p>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" onclick="showSection('watch-register')" class="stakeholder-card">
+                    <h3>Watch</h3>
+                    <p>Monitor and share community safety updates</p>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      About Section
+      Information about the Crime Solution platform, mission, and values.
+    -->
+    <section id="about">
+        <div class="about">
+            <h2>About Crime Solution</h2>
+            <p class="subtitle">A comprehensive platform connecting communities with safety and justice systems</p>
+            <div class="mission">
+                <h3>Our Mission</h3>
+                <p>Crime Solution was created to bridge the gap between citizens and the institutions designed to protect them. We believe that effective public safety requires transparency, accountability, and seamless communication between all stakeholders.</p>
+                <p>By providing a secure, efficient platform for incident reporting and response, we empower communities to take an active role in their own safety while ensuring law enforcement and support organizations have the tools they need to serve effectively.</p>
+            </div>
+        </div>
+        <div class="how-it-works">
+            <h3>How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Report</h4>
+                        <p>Citizens report incidents with photos, videos, and location data through our secure platform.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Respond</h4>
+                        <p>Law enforcement receives real-time alerts and can assign, track, and update incident status.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Support</h4>
+                        <p>NGOs provide resources and assistance to victims with appropriate privacy protections.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Inform</h4>
+                        <p>Community watch groups keep neighborhoods informed and engaged in local safety efforts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="values">
+            <h3>Our Values</h3>
+            <div class="value-grid">
+                <div class="value">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.21 7 3.21v4.59c0 1.72-1.38 3.21-3 3.35v-2.15c1.53-.15 2.75-1.52 2.75-3.25 0-2.26-1.93-4.14-4.5-4.34V6.2L7.5 9.32h4.5v2.47z"/>
+                    </svg>
+                    <h4>Trust & Transparency</h4>
+                    <p>Building confidence through clear, accountable incident reporting and response systems.</p>
+                </div>
+                <div class="value">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11 17H7v-6h4v6zm4-11.24A6.96 6.96 0 0 1 18 11c0 1.93-.64 3.73-1.76 5.17l3.34 2.67c.77-.58 1.38-1.4 1.7-2.33C22.5 12.18 23 10.17 23 8c0-2.17-.6-4.14-1.67-5.78L19.6 2.17C18.57 3.43 17 5.57 17 8h-1c0-1.66-.83-3.19-2.07-4.1L15 2h-1l-.93 1.9C12.81 4.81 12 6.34 12 8s.81 3.19 2.07 4.1l1.93-3.86L15 5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                    <h4>Efficiency</h4>
+                    <p>Streamlining communication between citizens, law enforcement, and support organizations.</p>
+                </div>
+                <div class="value">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm7-7H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM5 8h2v2H5V8zm12 0h2v2h-2V8zM5 12h2v2H5v-2zm12 0h2v2h-2v-2zM5 16h2v2H5v-2zm12 0h2v2h-2v-2z"/>
+                    </svg>
+                    <h4>Community First</h4>
+                    <p>Empowering communities to actively participate in creating safer neighborhoods.</p>
+                </div>
+                <div class="value">
+                    <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <h4>Victim Support</h4>
+                    <p>Connecting those in need with resources and assistance through NGO partnerships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      Login Section
+      Form for user authentication.
+    -->
+    <section id="login">
+        <div class="login">
+            <div class="login-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>Welcome Back</h3>
+                    <p>Sign in to your Crime Solution account</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account?
+                    <a onclick="showSection('register')" style="color: hsl(var(--primary)); cursor: pointer;">Sign up</a>
                 </p>
-                <div class="cta-buttons">
-                    <a onclick="showSection('report')" class="btn btn-primary">Report an incident ↗</a>
-                    <a onclick="showSection('login')" class="btn btn-secondary">Sign In</a>
-                </div>
             </div>
-            <div class="how-powerback-works">
-                <h2>How Crime Solution Works</h2>
-                <div class="work-cards">
-                    <div class="card">
-                        <div class="card-image card-report">
-                            <img src="report-incidents.jpg" alt="Report Incidents" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="card-content">
-                            <h4>Report Incidents</h4>
-                            <p>Quickly report crimes and emergencies with photos, videos, and location data.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-image card-police">
-                            <img src="police-response.jpg" alt="Police Response" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="card-content">
-                            <h4>Police Response</h4>
-                            <p>Law enforcement can view, assign, and track incidents in real-time.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-image card-community">
-                            <img src="community-support (1).jpg" alt="Community Support" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="card-content">
-                            <h4>Community Support</h4>
-                            <p>NGOs provide victim support and resources with privacy protection.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-image card-neighborhood">
-                            <img src="neighborhood-watch.jpg" alt="Neighborhood Watch" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="card-content">
-                            <h4>Neighborhood Watch</h4>
-                            <p>Stay informed about local incidents and build safer communities.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="stakeholder-section">
-  <h2>Join as a Stakeholder</h2>
-  <div class="stakeholder-cards">
-    <a href="#" onclick="showSection('citizen-register')" class="stakeholder-card">
-      <h3>Citizen</h3>
-      <p>Report incidents and track your submissions</p>
-      <span class="arrow">→</span>
-    </a>
+        </div>
+    </section>
 
-    <a href="#" onclick="showSection('police-register')" class="stakeholder-card">
-      <h3>Police</h3>
-      <p>Manage and respond to incidents</p>
-      <span class="arrow">→</span>
-    </a>
+    <!--
+      Register Section
+      Form for new user registration.
+    -->
+    <section id="register">
+        <div class="register">
+            <div class="register-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>Create an Account</h3>
+                    <p>Join Crime Solution as a stakeholder</p>
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regemail">Email</label>
+                        <input type="email" id="regemail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regpassword">Password</label>
+                        <input type="password" id="regpassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (Optional)</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" required>
+                            <option value="" disabled selected>Select your role</option>
+                            <option value="citizen">Citizen</option>
+                            <option value="police">Police</option>
+                            <option value="ngo">NGO</option>
+                            <option value="watch">Community Watch</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">Already have an account? <a onclick="showSection('login')" style="color: hsl(var(--primary)); cursor: pointer;">Sign in</a></p>
+            </div>
+        </div>
+    </section>
 
-    <a href="#" onclick="showSection('ngo-register')" class="stakeholder-card">
-      <h3>NGO</h3>
-      <p>Provide support and resources to victims</p>
-      <span class="arrow">→</span>
-    </a>
+    <!--
+      Citizen Registration Section
+      Form for citizen user registration.
+    -->
+    <section id="citizen-register">
+        <div class="register">
+            <div class="register-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>Citizen Registration</h3>
+                    <p>Register as a Citizen to access community reporting and updates</p>
+                </div>
+                <form id="citizenForm">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="surname">Surname</label>
+                        <input type="text" id="surname" placeholder="Enter Surname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idnumber">ID Number</label>
+                        <input type="text" id="idnumber" placeholder="Enter ID Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cellnumber">Cell Number</label>
+                        <input type="tel" id="cellnumber" placeholder="+27 000 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <button type="button" class="btn btn-secondary" onclick="getLocation()">Use Current Location</button>
+                        <input type="text" id="houseno" placeholder="House Number" required>
+                        <input type="text" id="street" placeholder="Street Name" required>
+                        <input type="text" id="city" placeholder="City / Town" required>
+                        <input type="text" id="postal" placeholder="Postal Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadID">Upload ID Document</label>
+                        <input type="file" id="uploadID" accept=".jpg,.jpeg,.png,.pdf" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Take Selfie</label>
+                        <video id="camera" width="100%" autoplay style="border-radius: 10px; display:none;"></video>
+                        <canvas id="snapshot" style="display:none;"></canvas>
+                        <button type="button" class="btn btn-secondary" onclick="startCamera()">Open Camera</button>
+                        <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">Capture</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="verifyAndLogin()">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-    <a href="#" onclick="showSection('watch-register')" class="stakeholder-card">
-      <h3>Watch</h3>
-      <p>Monitor and share community safety updates</p>
-      <span class="arrow">→</span>
-    </a>
-  </div>
-</div>
-        </section>
-        <!-- About Section -->
-        <section id="about">
-            <div class="about">
-                <h2>About Crime Solution</h2>
-                <p class="subtitle">A comprehensive platform connecting communities with safety and justice systems</p>
-                <div class="mission">
-                    <h3>Our Mission</h3>
-                    <p>Crime Solution was created to bridge the gap between citizens and the institutions designed to protect them. We believe that effective public safety requires transparency, accountability, and seamless communication between all stakeholders.</p>
-                    <p>By providing a secure, efficient platform for incident reporting and response, we empower communities to take an active role in their own safety while ensuring law enforcement and support organizations have the tools they need to serve effectively.</p>
+    <!--
+      NGO Registration Section
+      Form for NGO user registration.
+    -->
+    <section id="ngo-register">
+        <div class="register">
+            <div class="register-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>NGO Registration</h3>
+                    <p>Register your Non-Governmental Organisation to collaborate in community safety initiatives</p>
+                </div>
+                <form id="ngoForm">
+                    <div class="form-group">
+                        <label for="ngoName">Company Name</label>
+                        <input type="text" id="ngoName" placeholder="Enter Company Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regNumber">Registration Number</label>
+                        <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ngoEmail">Email</label>
+                        <input type="email" id="ngoEmail" placeholder="example@ngo.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ngoTel">Telephone Number</label>
+                        <input type="tel" id="ngoTel" placeholder="+27 000 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <button type="button" class="btn btn-secondary" onclick="getNGOLocation()">Use Current Location</button>
+                        <input type="text" id="ngoHouse" placeholder="House Number" required>
+                        <input type="text" id="ngoStreet" placeholder="Street Name" required>
+                        <input type="text" id="ngoCity" placeholder="City / Town" required>
+                        <input type="text" id="ngoPostal" placeholder="Postal Code" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="openPaymentPage()">Pay Subscription</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      Police Registration Section
+      Form for police user registration.
+    -->
+    <section id="police-register">
+        <div class="register">
+            <div class="register-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>Police Registration</h3>
+                    <p>Register as a Police Officer to manage and respond to community reports</p>
+                </div>
+                <form id="policeForm">
+                    <div class="form-group">
+                        <label for="officerName">Full Name</label>
+                        <input type="text" id="officerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="badgeNumber">Badge / Force Number</label>
+                        <input type="text" id="badgeNumber" placeholder="Enter your badge number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="station">Police Station</label>
+                        <input type="text" id="station" placeholder="Enter your station name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="policeEmail">Email</label>
+                        <input type="email" id="policeEmail" placeholder="example@police.gov" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Police account registered successfully!')">Register</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      Community Watch Registration Section
+      Form for community watch user registration.
+    -->
+    <section id="watch-register">
+        <div class="register">
+            <div class="register-form">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h3>Community Watch Registration</h3>
+                    <p>Join your local neighborhood watch to share and receive safety updates</p>
+                </div>
+                <form id="watchForm">
+                    <div class="form-group">
+                        <label for="watchName">Full Name</label>
+                        <input type="text" id="watchName" placeholder="Enter Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Area / Community</label>
+                        <input type="text" id="area" placeholder="Enter your area name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="watchEmail">Email</label>
+                        <input type="email" id="watchEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="watchPhone">Phone Number</label>
+                        <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Community Watch registered successfully!')">Register</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      Payment Page Section
+      Form for NGO subscription payment.
+    -->
+    <section id="payment-page" style="display:none;">
+        <div class="register">
+            <div class="register-form">
+                <h3 style="text-align:center;">PayFast Secure Payment</h3>
+                <p style="text-align:center;">Enter your card details below to complete your NGO subscription.</p>
+                <form id="fakePaymentForm">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Expiry Date</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width:100%;" onclick="processPayment()">Proceed Payment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      Logout Section
+      Message and option to log back in.
+    -->
+    <section id="logout">
+        <div style="display: flex; justify-content: center; padding: 3rem 0;">
+            <div class="logout-message">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <h2>You have been logged out</h2>
+                    <p>Thank you for using Crime Solution. You can always log back in to report or track incidents.</p>
+                    <button onclick="showSection('login')" class="btn btn-primary">Log In Again</button>
                 </div>
             </div>
-            <div class="how-it-works">
-                <h3>How It Works</h3>
-                <div class="steps">
-                    <div class="step">
-                        <div class="step-number">1</div>
-                        <div class="step-content">
-                            <h4>Report</h4>
-                            <p>Citizens report incidents with photos, videos, and location data through our secure platform.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">2</div>
-                        <div class="step-content">
-                            <h4>Respond</h4>
-                            <p>Law enforcement receives real-time alerts and can assign, track, and update incident status.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">3</div>
-                        <div class="step-content">
-                            <h4>Support</h4>
-                            <p>NGOs provide resources and assistance to victims with appropriate privacy protections.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">4</div>
-                        <div class="step-content">
-                            <h4>Inform</h4>
-                            <p>Community watch groups keep neighborhoods informed and engaged in local safety efforts.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="values">
-                <h3>Our Values</h3>
-                <div class="value-grid">
-                    <div class="value">
-                        <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.21 7 3.21v4.59c0 1.72-1.38 3.21-3 3.35v-2.15c1.53-.15 2.75-1.52 2.75-3.25 0-2.26-1.93-4.14-4.5-4.34V6.2L7.5 9.32h4.5v2.47z"/>
-                        </svg>
-                        <h4>Trust & Transparency</h4>
-                        <p>Building confidence through clear, accountable incident reporting and response systems.</p>
-                    </div>
-                    <div class="value">
-                        <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M11 17H7v-6h4v6zm4-11.24A6.96 6.96 0 0 1 18 11c0 1.93-.64 3.73-1.76 5.17l3.34 2.67c.77-.58 1.38-1.4 1.7-2.33C22.5 12.18 23 10.17 23 8c0-2.17-.6-4.14-1.67-5.78L19.6 2.17C18.57 3.43 17 5.57 17 8h-1c0-1.66-.83-3.19-2.07-4.1L15 2h-1l-.93 1.9C12.81 4.81 12 6.34 12 8s.81 3.19 2.07 4.1l1.93-3.86L15 5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
-                        </svg>
-                        <h4>Efficiency</h4>
-                        <p>Streamlining communication between citizens, law enforcement, and support organizations.</p>
-                    </div>
-                    <div class="value">
-                        <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm7-7H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM5 8h2v2H5V8zm12 0h2v2h-2V8zM5 12h2v2H5v-2zm12 0h2v2h-2v-2zM5 16h2v2H5v-2zm12 0h2v2h-2v-2z"/>
-                        </svg>
-                        <h4>Community First</h4>
-                        <p>Empowering communities to actively participate in creating safer neighborhoods.</p>
-                    </div>
-                    <div class="value">
-                        <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                        </svg>
-                        <h4>Victim Support</h4>
-                        <p>Connecting those in need with resources and assistance through NGO partnerships.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-      <!-- Login Section -->
-<section id="login">
-  <div class="login">
-    <div class="login-form">
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem);" viewBox="0 0 24 24">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+        </div>
+    </section>
+</main>
+
+<!--
+  Application Footer
+  Contains logo, links, and copyright information.
+-->
+<footer class="container">
+    <div class="footer-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
         </svg>
-        <h3>Welcome Back</h3>
-        <p>Sign in to your Crime Solution account</p>
-      </div>
-
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="your@email.com" required>
-        </div>
-
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="Password" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
-      </form>
-
-      <p style="text-align: center; margin-top: 1rem;">
-        Don't have an account?
-        <a onclick="showSection('register')" style="color: hsl(var(--primary)); cursor: pointer;">Sign up</a>
-      </p>
+        <span>Crime Solution</span>
     </div>
-  </div>
-</section>
-        <script>
-  function handleLogin(event) {
-    event.preventDefault(); // Prevent the default form submission
-
-    // Get the form values
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-
-    // Simple check to ensure fields are not empty
-    if (email && password) {
-      // Redirect to citizen.html
-      window.location.href = 'citizen.html';
-    } else {
-      alert('Please fill in all fields.');
-    }
-  }
-</script>
-
-        <!-- Register Section -->
-        <section id="register">
-            <div class="register">
-                <div class="register-form">
-                    <div style="text-align: center; margin-bottom: 1.5rem;">
-                        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                        </svg>
-                        <h3>Create an Account</h3>
-                        <p>Join PowerBack as a stakeholder</p>
-                    </div>
-                    <form>
-                        <div class="form-group">
-                            <label for="fullname">Full Name</label>
-                            <input type="text" id="fullname" placeholder="Full Name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="regemail">Email</label>
-                            <input type="email" id="regemail" placeholder="your@email.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="regpassword">Password</label>
-                            <input type="password" id="regpassword" placeholder="Password" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone (Optional)</label>
-                            <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
-                        </div>
-                        <div class="form-group">
-                            <label for="role">Role</label>
-                            <select id="role" required>
-                                <option value="" disabled selected>Select your role</option>
-                                <option value="citizen">Citizen</option>
-                                <option value="police">Police</option>
-                                <option value="ngo">NGO</option>
-                                <option value="watch">Community Watch</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
-                    </form>
-                    <p style="text-align: center; margin-top: 1rem;">Already have an account? <a onclick="showSection('login')" style="color: hsl(var(--primary)); cursor: pointer;">Sign in</a></p>
-                </div>
-            </div>
-        </section>
-        <!-- Report Incident Section -->
-        <section id="citizen-register">
-  <div class="register">
-    <div class="register-form">
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-        </svg>
-        <h3>Citizen Registration</h3>
-        <p>Register as a Citizen to access community reporting and updates</p>
-      </div>
-
-      <form id="citizenForm">
-        <div class="form-group">
-          <label for="fullname">Full Name</label>
-          <input type="text" id="fullname" placeholder="Enter Full Name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="surname">Surname</label>
-          <input type="text" id="surname" placeholder="Enter Surname" required>
-        </div>
-
-        <div class="form-group">
-          <label for="idnumber">ID Number</label>
-          <input type="text" id="idnumber" placeholder="Enter ID Number" required>
-        </div>
-
-        <div class="form-group">
-          <label for="cellnumber">Cell Number</label>
-          <input type="tel" id="cellnumber" placeholder="+27 000 000 000" required>
-        </div>
-
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="your@email.com" required>
-        </div>
-
-        <div class="form-group">
-          <label>Address</label>
-          <button type="button" class="btn btn-secondary" onclick="getLocation()"> Use Current Location</button>
-          <input type="text" id="houseno" placeholder="House Number" required>
-          <input type="text" id="street" placeholder="Street Name" required>
-          <input type="text" id="city" placeholder="City / Town" required>
-          <input type="text" id="postal" placeholder="Postal Code" required>
-        </div>
-
-        <div class="form-group">
-          <label for="uploadID">Upload ID Document</label>
-          <input type="file" id="uploadID" accept=".jpg,.jpeg,.png,.pdf" required>
-        </div>
-
-        <div class="form-group">
-          <label>Take Selfie</label>
-          <video id="camera" width="100%" autoplay style="border-radius: 10px; display:none;"></video>
-          <canvas id="snapshot" style="display:none;"></canvas>
-          <button type="button" class="btn btn-secondary" onclick="startCamera()">📷 Open Camera</button>
-          <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">📸 Capture</button>
-        </div>
-
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="verifyAndLogin()">Sign In</button>
-      </form>
+    <p>Empowering communities through transparent incident reporting</p>
+    <div class="footer-links" id="footerLinks">
+        <a onclick="showSection('about')">About</a>
     </div>
-  </div>
-</section>
-        <section id="ngo-register">
-  <div class="register">
-    <div class="register-form">
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-        </svg>
-        <h3>NGO Registration</h3>
-        <p>Register your Non-Governmental Organisation to collaborate in community safety initiatives</p>
-      </div>
-
-      <form id="ngoForm">
-        <div class="form-group">
-          <label for="ngoName">Company Name</label>
-          <input type="text" id="ngoName" placeholder="Enter Company Name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="regNumber">Registration Number</label>
-          <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
-        </div>
-
-        <div class="form-group">
-          <label for="ngoEmail">Email</label>
-          <input type="email" id="ngoEmail" placeholder="example@ngo.org" required>
-        </div>
-
-        <div class="form-group">
-          <label for="ngoTel">Telephone Number</label>
-          <input type="tel" id="ngoTel" placeholder="+27 000 000 000" required>
-        </div>
-
-        <div class="form-group">
-          <label>Address</label>
-          <button type="button" class="btn btn-secondary" onclick="getNGOLocation()">📍 Use Current Location</button>
-          <input type="text" id="ngoHouse" placeholder="House Number" required>
-          <input type="text" id="ngoStreet" placeholder="Street Name" required>
-          <input type="text" id="ngoCity" placeholder="City / Town" required>
-          <input type="text" id="ngoPostal" placeholder="Postal Code" required>
-        </div>
-
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="openPaymentPage()">💳 Pay Subscription</button>
-      </form>
-    </div>
-  </div>
-</section>
-        <!-- Police Registration -->
-<section id="police-register">
-  <div class="register">
-    <div class="register-form">
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-        </svg>
-        <h3>Police Registration</h3>
-        <p>Register as a Police Officer to manage and respond to community reports</p>
-      </div>
-
-      <form id="policeForm">
-        <div class="form-group">
-          <label for="officerName">Full Name</label>
-          <input type="text" id="officerName" placeholder="Full Name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="badgeNumber">Badge / Force Number</label>
-          <input type="text" id="badgeNumber" placeholder="Enter your badge number" required>
-        </div>
-
-        <div class="form-group">
-          <label for="station">Police Station</label>
-          <input type="text" id="station" placeholder="Enter your station name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="policeEmail">Email</label>
-          <input type="email" id="policeEmail" placeholder="example@police.gov" required>
-        </div>
-
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Police account registered successfully!')">Register</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- Community Watch Registration -->
-<section id="watch-register">
-  <div class="register">
-    <div class="register-form">
-      <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-        </svg>
-        <h3>Community Watch Registration</h3>
-        <p>Join your local neighborhood watch to share and receive safety updates</p>
-      </div>
-
-      <form id="watchForm">
-        <div class="form-group">
-          <label for="watchName">Full Name</label>
-          <input type="text" id="watchName" placeholder="Enter Full Name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="area">Area / Community</label>
-          <input type="text" id="area" placeholder="Enter your area name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="watchEmail">Email</label>
-          <input type="email" id="watchEmail" placeholder="your@email.com" required>
-        </div>
-
-        <div class="form-group">
-          <label for="watchPhone">Phone Number</label>
-          <input type="tel" id="watchPhone" placeholder="+27 000 000 000" required>
-        </div>
-
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="alert('Community Watch registered successfully!')">Register</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-
-<!-- Fake PayFast Payment Page -->
-<section id="payment-page" style="display:none;">
-  <div class="register">
-    <div class="register-form">
-      <h3 style="text-align:center;">PayFast Secure Payment</h3>
-      <p style="text-align:center;">Enter your card details below to complete your NGO subscription.</p>
-      <form id="fakePaymentForm">
-        <div class="form-group">
-          <label>Cardholder Name</label>
-          <input type="text" placeholder="John Doe" required>
-        </div>
-
-        <div class="form-group">
-          <label>Card Number</label>
-          <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
-        </div>
-
-        <div class="form-row" style="display:flex; gap:1rem;">
-          <div class="form-group" style="flex:1;">
-            <label>Expiry Date</label>
-            <input type="text" placeholder="MM/YY" maxlength="5" required>
-          </div>
-          <div class="form-group" style="flex:1;">
-            <label>CVV</label>
-            <input type="text" placeholder="123" maxlength="3" required>
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="processPayment()">Proceed Payment</button>
-      </form>
-    </div>
-  </div>
-</section>
-
+    <p>© 2025 Crime Solution. All rights reserved.</p>
+</footer>
+<!--
+  Application Scripts
+  Handles form submissions, section toggling, and other client-side logic.
+-->
 <script>
-function getNGOLocation() {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(async position => {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-      const data = await res.json();
-
-      document.getElementById('ngoStreet').value = data.address.road || '';
-      document.getElementById('ngoCity').value = data.address.city || data.address.town || data.address.village || '';
-      document.getElementById('ngoPostal').value = data.address.postcode || '';
-      document.getElementById('ngoHouse').value = data.address.house_number || '';
-    });
-  } else {
-    alert("Geolocation not supported by this browser.");
-  }
-}
-
-function openPaymentPage() {
-  document.getElementById('ngo-register').style.display = 'none';
-  document.getElementById('payment-page').style.display = 'block';
-}
-
-function processPayment() {
-  const btn = event.target;
-  btn.textContent = "Processing Payment...";
-  btn.disabled = true;
-
-  setTimeout(() => {
-    alert(" Payment successful! Redirecting to NGO Dashboard...");
-    window.location.href = "ngo.html";
-  }, 3000);
-}
-</script>
-        <!-- Logout Section -->
-        <section id="logout">
-            <div style="display: flex; justify-content: center; padding: 3rem 0;">
-                <div class="logout-message">
-                    <div style="text-align: center; margin-bottom: 1.5rem;">
-                        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
-                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                        </svg>
-                        <h2>You have been logged out</h2>
-                        <p>Thank you for using PowerBack. You can always log back in to report or track incidents.</p>
-                        <button onclick="showSection('login')" class="btn btn-primary">Log In Again</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-    <footer class="container">
-        <div class="footer-logo">
-            <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-            </svg>
-            <span>PowerBack</span>
-        </div>
-        <p>Empowering communities through transparent incident reporting</p>
-        <div class="footer-links" id="footerLinks">
-            <a onclick="showSection('about')">About</a>
-        </div>
-        <p>© 2025 PowerBack. All rights reserved.</p>
-    </footer>
-    <script>
-        function showSection(sectionId) {
-            document.querySelectorAll('section').forEach(section => {
-                section.classList.remove('active');
-            });
-            document.getElementById(sectionId).classList.add('active');
-            const profileAvatar = document.getElementById('profileAvatar');
-            if (sectionId === 'dashboard' || sectionId === 'report') {
-                profileAvatar.classList.add('logged-in');
-            } else {
-                profileAvatar.classList.remove('logged-in');
-            }
-            const navIcons = document.querySelector('.nav-icons');
+    // Toggle active section and update UI elements
+    function showSection(sectionId) {
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+        const profileAvatar = document.getElementById('profileAvatar');
+        if (sectionId === 'dashboard' || sectionId === 'report') {
+            if (profileAvatar) profileAvatar.classList.add('logged-in');
+        } else {
+            if (profileAvatar) profileAvatar.classList.remove('logged-in');
+        }
+        const navIcons = document.querySelector('.nav-icons');
+        if (navIcons) {
             if (sectionId === 'dashboard' || sectionId === 'report') {
                 navIcons.innerHTML = `
                     <i class="fas fa-bell icon"></i>
@@ -1163,74 +1130,124 @@ function processPayment() {
                     <div class="profile-avatar" id="profileAvatar"></div>
                 `;
             }
-            const footerLinks = document.getElementById('footerLinks');
+        }
+        const footerLinks = document.getElementById('footerLinks');
+        if (footerLinks) {
             if (sectionId === 'about') {
                 footerLinks.style.display = 'none';
             } else {
                 footerLinks.style.display = 'flex';
             }
         }
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('Form submitted!');
+    }
+
+    // Handle login form submission
+    function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        if (email && password) {
+            window.location.href = 'citizen.html';
+        } else {
+            alert('Please fill in all fields.');
+        }
+    }
+
+    // Get user location for address fields
+    async function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async position => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+                const data = await res.json();
+                document.getElementById('street').value = data.address.road || '';
+                document.getElementById('city').value = data.address.city || data.address.town || data.address.village || '';
+                document.getElementById('postal').value = data.address.postcode || '';
+                document.getElementById('houseno').value = data.address.house_number || '';
             });
+        } else {
+            alert("Geolocation is not supported by your browser.");
+        }
+    }
+
+    // Get NGO location for address fields
+    async function getNGOLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async position => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+                const data = await res.json();
+                document.getElementById('ngoStreet').value = data.address.road || '';
+                document.getElementById('ngoCity').value = data.address.city || data.address.town || data.address.village || '';
+                document.getElementById('ngoPostal').value = data.address.postcode || '';
+                document.getElementById('ngoHouse').value = data.address.house_number || '';
+            });
+        } else {
+            alert("Geolocation not supported by this browser.");
+        }
+    }
+
+    // Camera and selfie functions
+    let stream;
+    async function startCamera() {
+        const video = document.getElementById('camera');
+        const snapBtn = document.getElementById('snapBtn');
+        video.style.display = 'block';
+        snapBtn.style.display = 'inline-block';
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+    }
+
+    function takeSelfie() {
+        const video = document.getElementById('camera');
+        const canvas = document.getElementById('snapshot');
+        const context = canvas.getContext('2d');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        video.style.display = 'none';
+        document.getElementById('snapBtn').style.display = 'none';
+        canvas.style.display = 'block';
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+    // Payment and verification functions
+    function openPaymentPage() {
+        document.getElementById('ngo-register').style.display = 'none';
+        document.getElementById('payment-page').style.display = 'block';
+    }
+
+    function processPayment() {
+        const btn = event.target;
+        btn.textContent = "Processing Payment...";
+        btn.disabled = true;
+        setTimeout(() => {
+            alert("Payment successful! Redirecting to NGO Dashboard...");
+            window.location.href = "ngo.html";
+        }, 3000);
+    }
+
+    function verifyAndLogin() {
+        const btn = event.target;
+        btn.textContent = "Verifying ID and Selfie...";
+        btn.disabled = true;
+        setTimeout(() => {
+            alert("ID and Selfie verified successfully! You are now logged in.");
+            btn.textContent = "Sign In";
+            btn.disabled = false;
+        }, 2500);
+    }
+
+    // Form submission handler
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted!');
         });
-        showSection('home');
-        function getLocation() {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(async position => {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      // Fetch address using OpenStreetMap API
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-      const data = await res.json();
-
-      document.getElementById('street').value = data.address.road || '';
-      document.getElementById('city').value = data.address.city || data.address.town || data.address.village || '';
-      document.getElementById('postal').value = data.address.postcode || '';
-      document.getElementById('houseno').value = data.address.house_number || '';
     });
-  } else {
-    alert("Geolocation is not supported by your browser.");
-  }
-}
 
-let stream;
-async function startCamera() {
-  const video = document.getElementById('camera');
-  const snapBtn = document.getElementById('snapBtn');
-  video.style.display = 'block';
-  snapBtn.style.display = 'inline-block';
-  stream = await navigator.mediaDevices.getUserMedia({ video: true });
-  video.srcObject = stream;
-}
-
-function takeSelfie() {
-  const video = document.getElementById('camera');
-  const canvas = document.getElementById('snapshot');
-  const context = canvas.getContext('2d');
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-  context.drawImage(video, 0, 0, canvas.width, canvas.height);
-  video.style.display = 'none';
-  document.getElementById('snapBtn').style.display = 'none';
-  canvas.style.display = 'block';
-  stream.getTracks().forEach(track => track.stop());
-}
-
-function verifyAndLogin() {
-  const btn = event.target;
-  btn.textContent = "Verifying ID and Selfie...";
-  btn.disabled = true;
-
-  setTimeout(() => {
-    alert(" ID and Selfie verified successfully! You are now logged in.");
-    btn.textContent = "Sign In";
-    btn.disabled = false;
-  }, 2500);
-}
-    </script>
-</body>
-</html>
+    // Initialize app
+    showSection('home');
+</script>
