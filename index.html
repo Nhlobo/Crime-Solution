@@ -677,19 +677,18 @@
                 </div>
             </div>
         </section>
-       <!-- Login Section -->
+      <!-- Login Section -->
 <section id="login">
   <div class="login">
     <div class="login-form">
       <div style="text-align: center; margin-bottom: 1.5rem;">
-        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem);" viewBox="0 0 24 24">
           <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
         </svg>
         <h3>Welcome Back</h3>
-        <p>Sign in to your PowerBack account</p>
+        <p>Sign in to your Crime Solution account</p>
       </div>
 
-      <!-- Updated Form -->
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label for="email">Email</label>
@@ -712,22 +711,30 @@
   </div>
 </section>
 
-<!-- Add this script at the bottom of your HTML or inside your main JS file -->
+<!-- Login Script -->
 <script>
-  function handleLogin(event) {
-    event.preventDefault(); // Stop form from refreshing the page
+function handleLogin(event) {
+  event.preventDefault(); // prevent page reload
 
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
 
-    // Basic check (you can expand this with real validation or backend)
-    if (email && password) {
-      // Redirect to citizen dashboard page
-      window.location.href = "citizen.html";
-    } else {
-      alert("Please enter both email and password before signing in.");
-    }
+  if (!email || !password) {
+    alert(" Please fill in both email and password.");
+    return;
   }
+
+  // Example of a simple fake validation
+  const validEmail = "citizen@example.com";
+  const validPassword = "12345";
+
+  if (email === validEmail && password === validPassword) {
+    alert(" Login successful! Redirecting...");
+    window.location.href = "citizen.html";
+  } else {
+    alert(" Incorrect email or password. Please try again.");
+  }
+}
 </script>
 
         <!-- Register Section -->
