@@ -710,33 +710,6 @@
     </div>
   </div>
 </section>
-
-<!-- Login Script -->
-<script>
-function handleLogin(event) {
-  event.preventDefault(); // prevent page reload
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-
-  if (!email || !password) {
-    alert(" Please fill in both email and password.");
-    return;
-  }
-
-  // Example of a simple fake validation
-  const validEmail = "citizen@example.com";
-  const validPassword = "12345";
-
-  if (email === validEmail && password === validPassword) {
-    alert(" Login successful! Redirecting...");
-    window.location.href = "citizen.html";
-  } else {
-    alert(" Incorrect email or password. Please try again.");
-  }
-}
-</script>
-
         <!-- Register Section -->
         <section id="register">
             <div class="register">
