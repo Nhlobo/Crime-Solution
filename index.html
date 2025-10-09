@@ -1290,4 +1290,55 @@ function verifyWatch() {
     }, 2500);
 }
 
+    // Smooth scroll to top of section when 'About' is shown
+function showSection(sectionId) {
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+    });
+    const section = document.getElementById(sectionId);
+    section.classList.add('active');
+
+    // Smooth scroll to top of the section if it's the 'about' section
+    if (sectionId === 'about') {
+        setTimeout(() => {
+            section.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }, 50);
+    }
+
+    // Rest of your existing showSection logic
+    const profileAvatar = document.getElementById('profileAvatar');
+    if (sectionId === 'dashboard' || sectionId === 'report') {
+        if (profileAvatar) profileAvatar.classList.add('logged-in');
+    } else {
+        if (profileAvatar) profileAvatar.classList.remove('logged-in');
+    }
+    const navIcons = document.querySelector('.nav-icons');
+    if (navIcons) {
+        if (sectionId === 'dashboard' || sectionId === 'report') {
+            navIcons.innerHTML = `
+                <i class="fas fa-bell icon"></i>
+                <div class="profile-avatar logged-in" id="profileAvatar"></div>
+            `;
+        } else {
+            navIcons.innerHTML = `
+                <i class="fas fa-bell icon"></i>
+                <i class="fas fa-user icon" onclick="showSection('login')"></i>
+                <div class="profile-avatar" id="profileAvatar"></div>
+            `;
+        }
+    }
+    const footerLinks = document.getElementById('footerLinks');
+    if (footerLinks) {
+        if (sectionId === 'about') {
+            footerLinks.style.display = 'none';
+        } else {
+            footerLinks.style.display = 'flex';
+        }
+    }
+}
+
+
 </script>
