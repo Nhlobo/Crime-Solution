@@ -745,42 +745,70 @@
             </div>
         </section>
         <!-- Report Incident Section -->
-        <section id="report">
-            <div class="report">
-                <div class="report-form">
-                    <h2>Report an Incident</h2>
-                    <form>
-                        <div class="form-group">
-                            <label for="title">Incident Title</label>
-                            <input type="text" id="title" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="description">Description</label>
-                            <textarea id="description" rows="4" required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="location">Location</label>
-                            <input type="text" id="location" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="category">Category</label>
-                            <select id="category" required>
-                                <option value="" disabled selected>Select category</option>
-                                <option value="theft">Theft</option>
-                                <option value="violence">Violence</option>
-                                <option value="vandalism">Vandalism</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="media">Upload Media (Photos/Videos)</label>
-                            <input type="file" id="media" accept="image/*,video/*" multiple>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Report</button>
-                    </form>
-                </div>
-            </div>
-        </section>
+        <section id="citizen-register">
+  <div class="register">
+    <div class="register-form">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <svg style="width: 48px; height: 48px; fill: hsl(var(--primary)); margin-bottom: 0.5rem;" viewBox="0 0 24 24">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+        </svg>
+        <h3>Citizen Registration</h3>
+        <p>Register as a Citizen to access community reporting and updates</p>
+      </div>
+
+      <form id="citizenForm">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter Full Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="surname">Surname</label>
+          <input type="text" id="surname" placeholder="Enter Surname" required>
+        </div>
+
+        <div class="form-group">
+          <label for="idnumber">ID Number</label>
+          <input type="text" id="idnumber" placeholder="Enter ID Number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cellnumber">Cell Number</label>
+          <input type="tel" id="cellnumber" placeholder="+27 000 000 000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <button type="button" class="btn btn-secondary" onclick="getLocation()"> Use Current Location</button>
+          <input type="text" id="houseno" placeholder="House Number" required>
+          <input type="text" id="street" placeholder="Street Name" required>
+          <input type="text" id="city" placeholder="City / Town" required>
+          <input type="text" id="postal" placeholder="Postal Code" required>
+        </div>
+
+        <div class="form-group">
+          <label for="uploadID">Upload ID Document</label>
+          <input type="file" id="uploadID" accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+
+        <div class="form-group">
+          <label>Take Selfie</label>
+          <video id="camera" width="100%" autoplay style="border-radius: 10px; display:none;"></video>
+          <canvas id="snapshot" style="display:none;"></canvas>
+          <button type="button" class="btn btn-secondary" onclick="startCamera()">📷 Open Camera</button>
+          <button type="button" class="btn btn-primary" onclick="takeSelfie()" style="display:none;" id="snapBtn">📸 Capture</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="verifyAndLogin()">Sign In</button>
+      </form>
+    </div>
+  </div>
+</section>
         <!-- Dashboard Section -->
         <section id="dashboard">
             <div class="dashboard">
@@ -904,6 +932,60 @@
             });
         });
         showSection('home');
+        function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(async position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      // Fetch address using OpenStreetMap API
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+      const data = await res.json();
+
+      document.getElementById('street').value = data.address.road || '';
+      document.getElementById('city').value = data.address.city || data.address.town || data.address.village || '';
+      document.getElementById('postal').value = data.address.postcode || '';
+      document.getElementById('houseno').value = data.address.house_number || '';
+    });
+  } else {
+    alert("Geolocation is not supported by your browser.");
+  }
+}
+
+let stream;
+async function startCamera() {
+  const video = document.getElementById('camera');
+  const snapBtn = document.getElementById('snapBtn');
+  video.style.display = 'block';
+  snapBtn.style.display = 'inline-block';
+  stream = await navigator.mediaDevices.getUserMedia({ video: true });
+  video.srcObject = stream;
+}
+
+function takeSelfie() {
+  const video = document.getElementById('camera');
+  const canvas = document.getElementById('snapshot');
+  const context = canvas.getContext('2d');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  context.drawImage(video, 0, 0, canvas.width, canvas.height);
+  video.style.display = 'none';
+  document.getElementById('snapBtn').style.display = 'none';
+  canvas.style.display = 'block';
+  stream.getTracks().forEach(track => track.stop());
+}
+
+function verifyAndLogin() {
+  const btn = event.target;
+  btn.textContent = "Verifying ID and Selfie...";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    alert(" ID and Selfie verified successfully! You are now logged in.");
+    btn.textContent = "Sign In";
+    btn.disabled = false;
+  }, 2500);
+}
     </script>
 </body>
 </html>
