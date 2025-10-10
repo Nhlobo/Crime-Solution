@@ -581,6 +581,39 @@ footer {
         gap: 0.5rem;
     }
 }
+        .fake-install-btn {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 1000;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #FF6B35, #FF8E53);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        transition: all 0.3s ease;
+        animation: boboBobo 2s infinite;
+    }
+
+    .fake-install-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+    }
+
+    @keyframes boboBobo {
+        0%, 100% { transform: translateY(0); }
+        25% { transform: translateY(-3px); }
+        50% { transform: translateY(0); }
+        75% { transform: translateY(-3px); }
+    }
+
+    .fake-install-btn:active {
+        transform: scale(0.98);
+    }
     </style>
     <!--
   Main Application Header
@@ -596,6 +629,10 @@ footer {
         </div>
     </nav>
 </header>
+    <button class="fake-install-btn" onclick="alert('This is a demo! The app is not yet available as a PWA.')">
+    <i class="fas fa-download" style="margin-right: 8px;"></i>
+    Install App
+</button>
 
 <!--
   Main Application Container
